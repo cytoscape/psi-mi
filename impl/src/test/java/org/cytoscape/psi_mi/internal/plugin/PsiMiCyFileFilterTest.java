@@ -26,6 +26,10 @@ package org.cytoscape.psi_mi.internal.plugin;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -40,6 +44,7 @@ import org.cytoscape.io.DataCategory;
 import org.cytoscape.io.util.StreamUtil;
 import org.junit.Before;
 import org.junit.Test;
+import org.slf4j.Logger;
 
 public class PsiMiCyFileFilterTest {
 	private CyFileFilter filter1;
@@ -99,8 +104,17 @@ public class PsiMiCyFileFilterTest {
 	public void testRejectBinaryStream() throws Exception {
 		// PNG signature followed by bytes that are invalid in UTF-8
 		byte[] bytes = { (byte) 0x89, 'P', 'N', 'G', '\r', '\n', 0x1A, '\n', 0, 0, (byte) 0xFF, (byte) 0xFE, 1, 2, 3 };
-		assertFalse(filter1.accepts(new ByteArrayInputStream(bytes), DataCategory.NETWORK));
-		assertFalse(filter25.accepts(new ByteArrayInputStream(bytes), DataCategory.NETWORK));
+		
+		for (CyFileFilter filter : new CyFileFilter[] { filter1, filter25 }) {
+			Logger logger = mock(Logger.class);
+			((PsiMiCyFileFilter) filter).logger = logger;
+			
+			assertFalse(filter.accepts(new ByteArrayInputStream(bytes), DataCategory.NETWORK));
+			
+			// Only one DEBUG line, with the exception as a String argument (i.e. no stack trace), and no ERROR
+			verify(logger).debug(anyString(), anyString());
+			verifyNoMoreInteractions(logger);
+		}
 	}
 
 	@Test
