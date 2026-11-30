@@ -27,6 +27,7 @@ package org.cytoscape.psi_mi.internal.plugin;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -92,5 +93,19 @@ public class PsiMiCyFileFilterTest {
 		File file = new File("src/test/resources/testData/galFiltered.xgmml");
 		assertFalse(filter25.accepts(new FileInputStream(file), DataCategory.NETWORK));
 		assertFalse(filter25.accepts(file.toURI(), DataCategory.NETWORK));
+	}
+
+	@Test
+	public void testRejectBinaryStream() throws Exception {
+		// PNG signature followed by bytes that are invalid in UTF-8
+		byte[] bytes = { (byte) 0x89, 'P', 'N', 'G', '\r', '\n', 0x1A, '\n', 0, 0, (byte) 0xFF, (byte) 0xFE, 1, 2, 3 };
+		assertFalse(filter1.accepts(new ByteArrayInputStream(bytes), DataCategory.NETWORK));
+		assertFalse(filter25.accepts(new ByteArrayInputStream(bytes), DataCategory.NETWORK));
+	}
+
+	@Test
+	public void testRejectEmptyStream() throws Exception {
+		assertFalse(filter1.accepts(new ByteArrayInputStream(new byte[0]), DataCategory.NETWORK));
+		assertFalse(filter25.accepts(new ByteArrayInputStream(new byte[0]), DataCategory.NETWORK));
 	}
 }
