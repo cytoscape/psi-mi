@@ -30,6 +30,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.URI;
 import java.net.URL;
+import java.nio.charset.CharacterCodingException;
 import java.nio.charset.Charset;
 import java.util.HashSet;
 import java.util.Set;
@@ -61,6 +62,9 @@ public class PsiMiCyFileFilter implements CyFileFilter {
 	private final String description;
 	
 	private final PSIMIVersion version;
+	
+	// Package-private so tests can verify what is logged
+	Logger logger = LoggerFactory.getLogger(PsiMiCyFileFilter.class);
 
 	public PsiMiCyFileFilter(String description, StreamUtil streamUtil, final PSIMIVersion version) {
 		this.streamUtil = streamUtil;
@@ -84,7 +88,6 @@ public class PsiMiCyFileFilter implements CyFileFilter {
 		try (InputStream is = getInputStream(uri.toURL())) {
 			return accepts(is, category);
 		} catch (IOException e) {
-			Logger logger = LoggerFactory.getLogger(getClass());
 			logger.error("Error while checking header", e);
 			return false;
 		}
@@ -121,8 +124,12 @@ public class PsiMiCyFileFilter implements CyFileFilter {
 		}
 		try {
 			return checkHeader(stream);
+		} catch (CharacterCodingException e) {
+			// The header is read with a strict UTF-8 decoder, so content that can't be decoded
+			// (e.g. binary files such as .cys, .xlsx, images) is simply not PSI-MI.
+			logger.debug("Not a PSI-MI file: content is not valid UTF-8 text ({})", e.toString());
+			return false;
 		} catch (IOException e) {
-			Logger logger = LoggerFactory.getLogger(getClass());
 			logger.error("Error while checking header", e);
 			return false;
 		}

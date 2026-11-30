@@ -5,7 +5,7 @@
 	<parent>
 		<artifactId>psi-mi-parent</artifactId>
 		<groupId>org.cytoscape</groupId>
-		<version>3.4.0-SNAPSHOT</version>
+		<version>3.5.0</version>
 	</parent>
 
 	<properties>
@@ -116,14 +116,8 @@
 
 		<dependency>
 			<groupId>org.mockito</groupId>
-			<artifactId>mockito-all</artifactId>
-			<version>1.10.19</version>
-		</dependency>
-		<dependency>
-			<groupId>com.googlecode.guava-osgi</groupId>
-			<artifactId>guava-osgi</artifactId>
-			<version>9.0.0</version>
-			<scope>test</scope>
+			<artifactId>mockito-core</artifactId>
+			<version>5.20.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.cytoscape</groupId>
