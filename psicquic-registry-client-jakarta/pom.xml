@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  org.hupo.psi.mi.psicquic:psicquic-registry-client (1.4.0) has JAXB-generated classes built against javax.xml.bind,
+  which Karaf 4.5.0 / Cytoscape 3.11 no longer provides. Repackaged here with javax.xml.bind relocated to
+  jakarta.xml.bind (same approach as psi25-xml-jakarta). Used by webservice-psicquic-client.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<!-- Standalone (not a child of psi-mi-parent), like psi25-xml-jakarta -->
+	<groupId>org.cytoscape</groupId>
+	<version>3.5.0</version>
+
+	<artifactId>psicquic-registry-client-jakarta</artifactId>
+	<name>PSICQUIC registry client (repackaged for jakarta.xml.bind)</name>
+	<packaging>jar</packaging>
+
+	<repositories>
+		<repository>
+			<id>psidev</id>
+			<name>PSI-MI / EBI repository</name>
+			<url>https://www.ebi.ac.uk/~maven/m2repo</url>
+			<releases><enabled>true</enabled></releases>
+			<snapshots><enabled>false</enabled></snapshots>
+		</repository>
+	</repositories>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.hupo.psi.mi.psicquic</groupId>
+			<artifactId>psicquic-registry-client</artifactId>
+			<version>1.4.0</version>
+		</dependency>
+		<dependency>
+			<groupId>jakarta.xml.bind</groupId>
+			<artifactId>jakarta.xml.bind-api</artifactId>
+			<version>4.0.2</version>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-shade-plugin</artifactId>
+				<version>3.5.1</version>
+				<executions>
+					<execution>
+						<phase>package</phase>
+						<goals>
+							<goal>shade</goal>
+						</goals>
+						<configuration>
+							<artifactSet>
+								<includes>
+									<include>org.hupo.psi.mi.psicquic:psicquic-registry-client</include>
+								</includes>
+							</artifactSet>
+							<filters>
+								<filter>
+									<artifact>org.hupo.psi.mi.psicquic:psicquic-registry-client</artifact>
+									<excludes>
+										<exclude>META-INF/MANIFEST.MF</exclude>
+										<exclude>META-INF/*.SF</exclude>
+										<exclude>META-INF/*.DSA</exclude>
+										<exclude>META-INF/*.RSA</exclude>
+									</excludes>
+								</filter>
+							</filters>
+							<relocations>
+								<relocation>
+									<pattern>javax.xml.bind</pattern>
+									<shadedPattern>jakarta.xml.bind</shadedPattern>
+								</relocation>
+							</relocations>
+							<createDependencyReducedPom>true</createDependencyReducedPom>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+</project>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  psidev.psi.mi:psi25-xml (1.8.x / 1.10.x) is generated against javax.xml.bind, which Karaf 4.5.0 / Cytoscape 3.11
+  no longer provides (only jakarta.xml.bind). No jakarta release of the library exists, so this module repackages it
+  with javax.xml.bind relocated to jakarta.xml.bind. The JAXB annotation names are identical, so the classes work
+  unchanged with the jakarta JAXB runtime.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<!-- Deliberately not a child of psi-mi-parent: the parent depends on this module, which would be a cycle -->
+	<groupId>org.cytoscape</groupId>
+	<version>3.5.0</version>
+
+	<artifactId>psi25-xml-jakarta</artifactId>
+	<name>PSI-MI XML 2.5 model (psi25-xml repackaged for jakarta.xml.bind)</name>
+	<packaging>jar</packaging>
+
+	<repositories>
+		<!-- psi25-xml is not on Maven Central. The id must be "psidev": the copy already in ~/.m2 is tagged with that
+		     repository id (_remote.repositories), and Maven only accepts it when a repository with that id is declared. -->
+		<repository>
+			<id>psidev</id>
+			<name>PSI-MI / EBI repository</name>
+			<url>https://www.ebi.ac.uk/~maven/m2repo</url>
+			<releases><enabled>true</enabled></releases>
+			<snapshots><enabled>false</enabled></snapshots>
+		</repository>
+	</repositories>
+
+	<dependencies>
+		<dependency>
+			<groupId>psidev.psi.mi</groupId>
+			<artifactId>psi25-xml</artifactId>
+			<version>1.8.6</version>
+			<!-- the javax JAXB / activation / stax bundles it drags in are not wanted -->
+			<exclusions>
+				<exclusion>
+					<groupId>org.apache.servicemix.specs</groupId>
+					<artifactId>org.apache.servicemix.specs.jaxb-api-2.2</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>org.apache.servicemix.bundles</groupId>
+					<artifactId>org.apache.servicemix.bundles.jaxb-impl</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>javax.activation</groupId>
+					<artifactId>com.springsource.javax.activation</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>javax.xml.stream</groupId>
+					<artifactId>com.springsource.javax.xml.stream</artifactId>
+				</exclusion>
+				<!-- saxon/xom/jdom chain: not needed for reading/writing, and jdom 1.0 has a class in the default package -->
+				<exclusion>
+					<groupId>net.sf.saxon</groupId>
+					<artifactId>saxon-xom</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
+			<groupId>jakarta.xml.bind</groupId>
+			<artifactId>jakarta.xml.bind-api</artifactId>
+			<version>4.0.2</version>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-shade-plugin</artifactId>
+				<version>3.5.1</version>
+				<executions>
+					<execution>
+						<phase>package</phase>
+						<goals>
+							<goal>shade</goal>
+						</goals>
+						<configuration>
+							<artifactSet>
+								<includes>
+									<include>psidev.psi.mi:psi25-xml</include>
+								</includes>
+							</artifactSet>
+							<filters>
+								<filter>
+									<artifact>psidev.psi.mi:psi25-xml</artifact>
+									<excludes>
+										<exclude>META-INF/MANIFEST.MF</exclude>
+										<exclude>META-INF/*.SF</exclude>
+										<exclude>META-INF/*.DSA</exclude>
+										<exclude>META-INF/*.RSA</exclude>
+									</excludes>
+								</filter>
+							</filters>
+							<relocations>
+								<relocation>
+									<pattern>javax.xml.bind</pattern>
+									<shadedPattern>jakarta.xml.bind</shadedPattern>
+								</relocation>
+							</relocations>
+							<createDependencyReducedPom>true</createDependencyReducedPom>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+</project>
