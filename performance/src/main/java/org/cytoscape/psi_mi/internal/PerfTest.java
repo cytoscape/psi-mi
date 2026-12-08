@@ -25,7 +25,7 @@ package org.cytoscape.psi_mi.internal;
  */
 
 
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -71,7 +71,7 @@ public class PerfTest {
 
 	public PerfTest() {
         layout = mock(CyLayoutAlgorithm.class);
-		when(layout.createTaskIterator(Mockito.any(CyNetworkView.class), Mockito.any(Object.class), Mockito.anySet(), Mockito.any(String.class))).thenReturn(new TaskIterator(new SimpleTask()));
+		when(layout.createTaskIterator(Mockito.any(CyNetworkView.class), Mockito.nullable(Object.class), Mockito.nullable(java.util.Set.class), Mockito.nullable(String.class))).thenReturn(new TaskIterator(new SimpleTask()));
 
         layouts = mock(CyLayoutAlgorithmManager.class);
         when(layouts.getLayout(anyString())).thenReturn(layout);

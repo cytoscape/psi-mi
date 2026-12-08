@@ -79,10 +79,10 @@ public class PsiMiTabReaderTest {
 
 	@Before
 	public void setUp() throws Exception {
-		MockitoAnnotations.initMocks(this);
+		MockitoAnnotations.openMocks(this);
 
 		when(layouts.getDefaultLayout()).thenReturn(layout);
-		when(layout.createTaskIterator(Mockito.any(CyNetworkView.class), Mockito.any(Object.class), Mockito.anySet(), Mockito.any(String.class))).thenReturn(new TaskIterator(task));
+		when(layout.createTaskIterator(Mockito.any(CyNetworkView.class), Mockito.nullable(Object.class), Mockito.nullable(java.util.Set.class), Mockito.nullable(String.class))).thenReturn(new TaskIterator(task));
 		
 		networkFactory = new NetworkTestSupport().getNetworkFactory();
 		networkViewFactory = new NetworkViewTestSupport().getNetworkViewFactory();
