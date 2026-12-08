@@ -4,7 +4,7 @@
 	<parent>
 		<groupId>org.cytoscape</groupId>
 		<artifactId>psi-mi-parent</artifactId>
-		<version>3.4.0-SNAPSHOT</version>
+		<version>3.5.0</version>
 	</parent>
 
 	<properties>
@@ -21,9 +21,9 @@
 	<build>
 		<plugins>
 			<plugin>
-				<groupId>org.jvnet.jaxb2.maven2</groupId>
-				<artifactId>maven-jaxb2-plugin</artifactId>
-				<version>0.14.0</version>
+				<groupId>org.jvnet.jaxb</groupId>
+				<artifactId>jaxb-maven-plugin</artifactId>
+				<version>4.0.0</version>
 				<executions>
 					<execution>
 						<id>mi1</id>
@@ -71,7 +71,16 @@
 						<Export-Package>!${bundle.namespace}.*</Export-Package>
 						<Private-Package>${bundle.namespace}.*</Private-Package>
 						<Bundle-Activator>${bundle.namespace}.CyActivator</Bundle-Activator>
-						<Import-Package>com.sun.xml.internal.bind,*</Import-Package>
+						<!-- Embedded jaxb-runtime/jaxb-core 4.x need istack-commons-runtime 4.x and txw2 4.x (see io-impl) -->
+						<Embed-Dependency>jaxb-runtime,jaxb-core,psi25-xml-jakarta,xxindex</Embed-Dependency>
+						<!-- embedded xxindex 0.11 asks for commons-io [1.4,2); Cytoscape ships commons-io 2.1 -->
+						<Import-Package>
+							com.sun.istack*;version="[4.0,5)",
+							com.sun.xml.txw2*;version="0.0",
+							com.sun.xml.bind*;resolution:=optional,
+							org.apache.commons.io*;version="[1.4,3)",
+							*
+						</Import-Package>
 					</instructions>
 				</configuration>
 			</plugin>
