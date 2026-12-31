@@ -16,7 +16,7 @@
 
 	<groupId>org.cytoscape</groupId>
 	<artifactId>psi-mi-parent</artifactId>
-	<version>3.5.0</version>
+	<version>3.5.1</version>
 	<packaging>pom</packaging>
 	<name>PSI-MI Reader Parent</name>
 
@@ -156,6 +156,13 @@
 			<groupId>org.cytoscape</groupId>
 			<artifactId>psi25-xml-jakarta</artifactId>
 			<version>${project.version}</version>
+		</dependency>
+		<!-- For xxindex; provided by Cytoscape's core-libs -->
+		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>2.22.0</version>
+			<scope>provided</scope>
 		</dependency>
 		<!-- needed by psi25-xml; direct dependency so that it is embedded into the bundle -->
 		<dependency>

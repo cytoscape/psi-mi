@@ -10,7 +10,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<!-- Deliberately not a child of psi-mi-parent: the parent depends on this module, which would be a cycle -->
 	<groupId>org.cytoscape</groupId>
-	<version>3.5.0</version>
+	<version>3.5.1</version>
 
 	<artifactId>psi25-xml-jakarta</artifactId>
 	<name>PSI-MI XML 2.5 model (psi25-xml repackaged for jakarta.xml.bind)</name>

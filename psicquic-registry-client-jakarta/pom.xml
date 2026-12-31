@@ -9,7 +9,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<!-- Standalone (not a child of psi-mi-parent), like psi25-xml-jakarta -->
 	<groupId>org.cytoscape</groupId>
-	<version>3.5.0</version>
+	<version>3.5.1</version>
 
 	<artifactId>psicquic-registry-client-jakarta</artifactId>
 	<name>PSICQUIC registry client (repackaged for jakarta.xml.bind)</name>

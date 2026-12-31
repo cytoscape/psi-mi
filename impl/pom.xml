@@ -4,7 +4,7 @@
 	<parent>
 		<groupId>org.cytoscape</groupId>
 		<artifactId>psi-mi-parent</artifactId>
-		<version>3.5.0</version>
+		<version>3.5.1</version>
 	</parent>
 
 	<properties>
@@ -73,12 +73,12 @@
 						<Bundle-Activator>${bundle.namespace}.CyActivator</Bundle-Activator>
 						<!-- Embedded jaxb-runtime/jaxb-core 4.x need istack-commons-runtime 4.x and txw2 4.x (see io-impl) -->
 						<Embed-Dependency>jaxb-runtime,jaxb-core,psi25-xml-jakarta,xxindex</Embed-Dependency>
-						<!-- embedded xxindex 0.11 asks for commons-io [1.4,2); Cytoscape ships commons-io 2.1 -->
+						<!-- embedded xxindex 0.11 uses commons-io; take it from core-libs, not from third-party -->
 						<Import-Package>
 							com.sun.istack*;version="[4.0,5)",
 							com.sun.xml.txw2*;version="0.0",
 							com.sun.xml.bind*;resolution:=optional,
-							org.apache.commons.io*;version="[1.4,3)",
+							org.apache.commons.io*;cytoscape.core=internal;version="[2.22,3)",
 							*
 						</Import-Package>
 					</instructions>
