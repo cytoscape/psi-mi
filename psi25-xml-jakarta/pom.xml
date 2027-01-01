@@ -22,7 +22,7 @@
 		<repository>
 			<id>psidev</id>
 			<name>PSI-MI / EBI repository</name>
-			<url>https://www.ebi.ac.uk/~maven/m2repo</url>
+			<url>https://www.ebi.ac.uk/Tools/maven/repos/content/groups/ebi-repo/</url>
 			<releases><enabled>true</enabled></releases>
 			<snapshots><enabled>false</enabled></snapshots>
 		</repository>
@@ -64,6 +64,19 @@
 				<exclusion>
 					<groupId>javax.xml.stream</groupId>
 					<artifactId>com.springsource.javax.xml.stream</artifactId>
+				</exclusion>
+				<!-- SpringSource bundles: their repositories are gone, so Maven can't resolve them -->
+				<exclusion>
+					<groupId>org.apache.commons</groupId>
+					<artifactId>com.springsource.org.apache.commons.logging</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>org.apache.log4j</groupId>
+					<artifactId>com.springsource.org.apache.log4j</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>org.antlr</groupId>
+					<artifactId>com.springsource.antlr</artifactId>
 				</exclusion>
 				<!-- saxon/xom/jdom chain: not needed for reading/writing, and jdom 1.0 has a class in the default package -->
 				<exclusion>

@@ -45,7 +45,7 @@
 		<repository>
 			<id>psidev</id>
 			<name>PSI-MI / EBI repository</name>
-			<url>https://www.ebi.ac.uk/~maven/m2repo</url>
+			<url>https://www.ebi.ac.uk/Tools/maven/repos/content/groups/ebi-repo/</url>
 			<releases><enabled>true</enabled></releases>
 			<snapshots><enabled>false</enabled></snapshots>
 		</repository>
@@ -70,34 +70,6 @@
 			</releases>
 			<name>Cytoscape Snapshots</name>
 			<url>https://nrnb-nexus.ucsd.edu/repository/cytoscape_snapshots/</url>
-		</repository>
-		<repository>
-			<id>ebi-repo</id>
-			<name>The EBI internal repository</name>
-			<url>http://www.ebi.ac.uk/~maven/m2repo</url>
-			<releases>
-				<enabled>true</enabled>
-			</releases>
-			<snapshots>
-				<enabled>false</enabled>
-			</snapshots>
-		</repository>
-		<repository>
-			<id>ebi-repo-snapshots</id>
-			<name>The EBI internal repository</name>
-			<url>http://www.ebi.ac.uk/~maven/m2repo_snapshots</url>
-			<releases>
-				<enabled>false</enabled>
-			</releases>
-			<snapshots>
-				<enabled>true</enabled>
-			</snapshots>
-		</repository>
-
-		<repository>
-			<id>spring-osgi</id>
-			<name>Cytoscape Spring OSGi Release Mirror</name>
-			<url>http://code.cytoscape.org/nexus/content/repositories/spring-osgi/</url>
 		</repository>
 	</repositories>
 
@@ -173,6 +145,19 @@
 				<exclusion>
 					<groupId>org.apache.xerces</groupId>
 					<artifactId>com.springsource.org.apache.xerces</artifactId>
+				</exclusion>
+				<!-- Not resolvable: the SpringSource repositories are gone -->
+				<exclusion>
+					<groupId>org.apache.commons</groupId>
+					<artifactId>com.springsource.org.apache.commons.logging</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>org.apache.log4j</groupId>
+					<artifactId>com.springsource.org.apache.log4j</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>org.antlr</groupId>
+					<artifactId>com.springsource.antlr</artifactId>
 				</exclusion>
 			</exclusions>
 		</dependency>

@@ -19,7 +19,7 @@
 		<repository>
 			<id>psidev</id>
 			<name>PSI-MI / EBI repository</name>
-			<url>https://www.ebi.ac.uk/~maven/m2repo</url>
+			<url>https://www.ebi.ac.uk/Tools/maven/repos/content/groups/ebi-repo/</url>
 			<releases><enabled>true</enabled></releases>
 			<snapshots><enabled>false</enabled></snapshots>
 		</repository>
